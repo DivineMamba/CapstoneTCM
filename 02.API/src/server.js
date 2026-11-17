@@ -1,7 +1,7 @@
 import './env.js';
 import express from "express";
 import patientRoutes from './routes/patientRoutes.js';
-//import employeeRoutes from './routes/employeeRoutes.js';
+import employeeRoutes from './routes/employeeRoutes.js';
 //import bookingRoutes from './routes/bookingRoutes.js';
 
 // Exit if environment variables are missing
@@ -17,7 +17,7 @@ app.use(express.json()); // Parse JSON bodies
 // Routes
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/patients', patientRoutes);
-//app.use('/api/employees', employeeRoutes);
+app.use('/api/employees', employeeRoutes);
 //app.use('/api/bookings', bookingRoutes);
 
 // Unhandled routes

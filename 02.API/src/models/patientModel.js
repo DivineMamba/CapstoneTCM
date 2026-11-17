@@ -22,22 +22,18 @@ export async function getPatientById(id) {
 }
 
 export async function createPatient(patient, passwordHash) {
-  const result = await db.query(
-    `INSERT INTO patient (name, email, password, contact, birth_date)
-     VALUES ($1, $2, $3, $4, $5)
-     RETURNING ${COLUMNS}`,
-    [patient.name, patient.email, passwordHash, patient.contact, patient.birth_date],
-  );
+  const stmtSQL = `INSERT INTO patient (name, email, password, contact, birth_date)
+                   VALUES ($1, $2, $3, $4, $5)
+                   RETURNING ${COLUMNS}`;
+  const result = await db.query(stmtSQL,[patient.name, patient.email, passwordHash, patient.contact, patient.birth_date]);
   return result.rows[0];
   res.status(201).json({ patient: saved}); // token: makeToken(saved.patientid) later 
 }
 
 export async function updatePatient(id, patient){
-    const stmtSQL = `
-    UPDATE patient SET name = $1, email = $2, contact = $3, birth_date = $4
-    WHERE patientid = $5
-    RETURNING ${COLUMNS}`;
-
-    const result = await db.query(stmtSQL, [patient.name, patient.email, patient.contact, patient.birth_date, id]);
-    return result.rows[0];
+  const stmtSQL = `UPDATE patient SET name = $1, email = $2, contact = $3, birth_date = $4
+                   WHERE patientid = $5
+                   RETURNING ${COLUMNS}`;
+  const result = await db.query(stmtSQL, [patient.name, patient.email, patient.contact, patient.birth_date, id]);
+  return result.rows[0];
 }
