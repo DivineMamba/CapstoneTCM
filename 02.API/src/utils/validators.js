@@ -1,32 +1,35 @@
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const USERNAME_RE = /^[a-zA-Z0-9_]{3,50}$/;
-
-export const isEmail = (v) => typeof v === 'string' && v.length <= 255 && EMAIL_RE.test(v);
-export const isUsername = (v) => typeof v === 'string' && USERNAME_RE.test(v);
-// At least 8 chars with one letter and one digit.
-export const isStrongPassword = (v) =>
-  typeof v === 'string' && v.length >= 8 && v.length <= 72 && /[A-Za-z]/.test(v) && /\d/.test(v);
-export const isFullName = (v) => typeof v === 'string' && v.trim().length <= 100;
-
-export function validateRegistration({ username, email, password, fullName }) {
-  const errors = [];
-  if (!isUsername(username)) errors.push('username must be 3-50 characters: letters, digits or _');
-  if (!isEmail(email)) errors.push('email is not valid');
-  if (!isStrongPassword(password)) errors.push('password must be 8-72 characters with at least one letter and one digit');
-  if (fullName !== undefined && !isFullName(fullName)) errors.push('fullName must be at most 100 characters');
-  return errors;
+export function isText(value, maxLength) {
+  return typeof value === 'string' && value.trim() !== '' && value.length <= maxLength;
 }
 
-export function validateUpdate({ username, email, fullName, newPassword, currentPassword }) {
+export function isEmail(value) {
+  return isText(value, 45) && /^\S+@\S+\.\S+$/.test(value);
+}
+
+export function isDate(value) {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value); // e.g. 1990-05-17
+}
+
+export function isTime(value) {
+  return typeof value === 'string' && /^\d{2}:\d{2}(:\d{2})?$/.test(value); // e.g. 14:30 or 14:30:00
+}
+
+export function isStrongPassword(value){
+  return (
+    typeof value === 'string' && 
+    value.length >= 8 && 
+    value.length <= 72 && 
+    /[A-Za-z]/.test(value) && 
+    /\d/.test(value)
+  );
+}
+
+export function checkPatientRegistration(patient) {
+  // const patient = { name, email, contact, birth_date };
   const errors = [];
-  if (username !== undefined && !isUsername(username)) errors.push('username must be 3-50 characters: letters, digits or _');
-  if (email !== undefined && !isEmail(email)) errors.push('email is not valid');
-  if (fullName !== undefined && fullName !== null && !isFullName(fullName)) errors.push('fullName must be at most 100 characters');
-  if (newPassword !== undefined && !isStrongPassword(newPassword)) {
-    errors.push('newPassword must be 8-72 characters with at least one letter and one digit');
-  }
-  if ((newPassword !== undefined || email !== undefined) && typeof currentPassword !== 'string') {
-    errors.push('currentPassword is required to change email or password');
-  }
+  if (!isText(patient.name, 100)) errors.push('name must be at most 100 characters');
+  if (!isEmail(patient.email)) errors.push('email is not valid');
+  if (!isDate(patient.birth_date)) errors.push('dateOfBirth must be in YYYY-MM-DD format');
+  if (!Number.isInteger(patient.contact)) errors.push('contact must be a whole number');
   return errors;
 }
