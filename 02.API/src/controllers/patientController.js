@@ -6,7 +6,7 @@ import * as Patient from '../models/patientModel.js';
 
 // #region POST methods
 // POST - Register new patient - /api/patients/register
-export async function register(req, res) {
+/* export async function register(req, res) {
   const {name, email, password, contact, birth_date} = req.body || {};
   const patient = { name, email, contact, birth_date };
 
@@ -21,7 +21,21 @@ export async function register(req, res) {
   const passwordHash = await bcrypt.hash(password, 10);
   const saved = await Patient.createPatient(patient, passwordHash);
   res.status(201).json({ patient: saved }); // token: makeToken(saved.patientid) to implement later
+} */
+
+
+export async function createPatient(req, res) {
+  const {name, email, contact, birth_date} = req.body || {};
+  const patient = { name, email, contact, birth_date };
+
+  patient.email = patient.email.toLowerCase();
+  if (await Patient.emailInUse(patient.email)) {
+    throw new HttpError(409, 'That email is already in use');
+  }
+  const result = await Patient.createPatient(patient);
+  res.status(201).json({ patient: result }); // token: makeToken(result.patientid) to implement later
 }
+
 // #endregion
 
 // #region PUT methods
