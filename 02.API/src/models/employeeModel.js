@@ -1,6 +1,6 @@
 import db from '../db/db.js';
 
-const COLUMNS = 'employees_id, name, email, contacts, profession, images';
+const COLUMNS = 'employees_id, name, email, contacts, profession, images, status';
 
 export async function getAllEmployees() {
     const stmtSQL = `
@@ -23,5 +23,13 @@ export async function updateEmployee(id, employee) {
                      WHERE employees_id = $6
                      RETURNING ${COLUMNS}`;
     const result = await db.query(stmtSQL, [employee.name, employee.email, employee.contacts, employee.profession, employee.images, id]);
+    return result.rows[0];
+}
+
+export async function deleteEmployee(id) {
+    const stmtSQL = `UPDATE employees SET status = $2 
+                     WHERE employees_id = $1 and status <> 'inactive'
+                     RETURNING ${COLUMNS}`;
+    const result = await db.query(stmtSQL, [id, 'inactive']);
     return result.rows[0];
 }

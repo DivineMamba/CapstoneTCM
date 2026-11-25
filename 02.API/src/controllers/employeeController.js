@@ -36,3 +36,15 @@ export async function updateEmployee(req, res) {
 }
 
 // #endregion
+
+// #region DELETE methods
+export async function deleteEmployee(req, res) {
+  const { id } = req.params;
+  const results = await Emp.deleteEmployee(id);
+  if (!results) {
+    throw new HttpError(404, 'Employee not found');
+  } else {
+    res.status(200).json({ message: 'Employee deactivated successfully' });
+  }
+}
+// #endregion
