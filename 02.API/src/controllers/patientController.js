@@ -87,7 +87,10 @@ export async function createBooking(req, res) {
     doctorid,
     clinicid,
     booking_date,
-    booking_time
+    booking_time,
+    treatment_type,
+    location,
+    doctor_name
   } = req.body;
 
   // Check doctor's schedule
@@ -104,10 +107,11 @@ export async function createBooking(req, res) {
   // Create booking
   const saved = await Booking.createBooking({
     patientid,
-    doctorid,
-    clinicid,
     booking_date,
-    booking_time
+    booking_time,
+    treatment_type,
+    location,
+    doctor_name
   });
 
   res.status(201).json({ booking: saved });
