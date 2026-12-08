@@ -75,3 +75,40 @@ export async function getPatient(req, res){
   res.json(patient);
 }
 // #endregion
+
+
+// POST - Create new booking - /api/bookings
+
+export async function createBooking(req, res) {
+
+  const patientid = req.user.patientid;
+
+  const {
+    doctorid,
+    clinicid,
+    booking_date,
+    booking_time
+  } = req.body;
+
+  // Check doctor's schedule
+  const isAvailable = await Booking.checkDoctorAvailability(
+    doctorid,
+    clinicid,
+    booking_date
+  );
+
+  if (!isAvailable) {
+    throw new HttpError(400, 'Doctor is not available on this date');
+  }
+
+  // Create booking
+  const saved = await Booking.createBooking({
+    patientid,
+    doctorid,
+    clinicid,
+    booking_date,
+    booking_time
+  });
+
+  res.status(201).json({ booking: saved });
+}
