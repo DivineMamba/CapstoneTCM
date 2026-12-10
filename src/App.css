@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+
+
+/*
+  Navbar section
+*/
+.navbar {
+  border-bottom: 1px solid #eaeaea;
+}
+
+/*
+  Navbar links
+*/
+.navbar .nav-link {
+  font-weight: 500;
+  color: #111111 !important;
+  transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+  color: #b65538 !important;
+}
+
+.navbar-translucent {
+  --bs-bg-opacity: 0.82;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+section[id] {
+  /* scroll-margin-top: 4.5rem; */
+  scroll-margin-top: 3rem;
+}
+
+/* --- Primary Button Styles --- */
+
+.btn-primary {
+  background: linear-gradient(#8B2635) !important;
+  border-color: #b65538 !important;
+  box-shadow: inset 0 1px 0 #ffffff59,
+    inset 0 -2px 0 #0003,
+    0 1px 2px #0006,
+    0 8px 24px -6px #5b5bf009;
+  padding: 5px 20px;
+  border-radius: 6px;
+  font-weight: 400;
+}
+
+/*
+  .btn-primary:hover
+*/
+.btn-primary:hover {
+  background: linear-gradient(#B75D69) !important;
+  border-color: #a04a32 !important;
+}
+
+/*
+  .btn-primary:focus, :active
+*/
+.btn-primary:focus,
+.btn-primary:active {
+  background: linear-gradient(#e89a7a, #a04a32) !important;
+  border-color: #a04a32 !important;
+  box-shadow: inset 0 1px 0 #ffffff59,
+    inset 0 -2px 0 #0003,
+    0 1px 2px #0006,
+    0 8px 24px -6px #5b5bf009,
+    0 0 0 0.25rem rgba(182, 85, 56, 0.5) !important;
+}
+
+/* --- Portal Navigation --- */
+
+/*
+  .portal-subnav: Portal components.
+*/
+.portal-subnav .nav-link {
+  /* color: rgba(255, 255, 255, 0.75) !important; */
+  color: #ffffff !important;
+}
+
+/*
+  Hover/Active state for portal navigation
+*/
+.portal-subnav .nav-link:hover,
+.portal-subnav .nav-link.active-portal-link {
+  /* color: #ffffff !important; */
+  color: #ff5a5f !important;
+}
+
+/* --- Footer Styles --- */
+
+/*
+  .footer-small: text
+*/
+.footer-small {
+  font-size: 14px;
+}
+
+/*
+  .footer-small p: Adds consistent spacing between lines of text in the footer.
+*/
+.footer-small p {
+  margin-bottom: 0.375rem;
+}
+
+/*
+  .footer-small p:last-child: Ensures the last paragraph has no bottom margin.
+*/
+.footer-small p:last-child {
+  margin-bottom: 0;
+}
+
+/*
+  .footer-small h5: Slightly smaller heading size and tighter spacing for footer headings.
+*/
+.footer-small h5 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* --- Doctor Cards --- */
+
+/*
+  .doctor-card: Styles 
+*/
+.doctor-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.doctor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+/*
+  .doctor-image
+*/
+.doctor-image {
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+/*
+  Card Body: Ensures content takes available space
+*/
+.doctor-card .card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Login/Signup Form Styles */
+.login-form-control::placeholder {
+  color: #adb5bd !important;
+  opacity: 1;
+}
+
+.login-form-control:-ms-input-placeholder {
+  color: #adb5bd !important;
+}
+
+.login-form-control::-ms-input-placeholder {
+  color: #adb5bd !important;
+}
+
+/* Ensure disabled inputs keep placeholder color */
+.login-form-control:disabled::placeholder {
+  color: #adb5bd !important;
+  opacity: 1;
+}
+
+.login-form-control:disabled {
+  background-color: #f8f9fa;
+  opacity: 0.6;
+}
+
+.icon-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 1.2px #ffffff;
+  transition: color 0.2s ease;
+}
+
+.icon-outline-white:hover {
+  color: #ffffff;
+}
+
+.feature-card {
+  min-height: 220px;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
+.feature-icon {
+  width: 120px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8f8f8;
+}
+
+.feature-icon img {
+  object-fit: cover;
+}
+
+.feature-title {
+  color: #111111;
+  font-size: 1rem;
+  font-weight: 600;
+}
