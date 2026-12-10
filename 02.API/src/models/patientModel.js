@@ -11,12 +11,12 @@ export async function emailInUse(email, exceptId = 0) {
   return result.rows.length > 0;
 }
 
-export async function getAllPatients() {
+export const getAllPatients = async () => {
     const result = await db.query(`SELECT ${COLUMNS} FROM patient ORDER BY patient_id`);
     return result.rows;
 }
 
-export async function getPatientById(id) {
+export const getPatientById = async (id) => {
   const result = await db.query(`SELECT ${COLUMNS} FROM patient WHERE patient_id = $1`, [id]);
   return result.rows[0];
 }
@@ -32,7 +32,7 @@ export async function createPatient(patient, passwordHash) {
 }
 */
 
-export async function createPatient(patient) {
+export const createPatient = async (patient) => {
   const stmtSQL = `INSERT INTO patient (name, email, contact, birth_date)
                    VALUES ($1, $2, $3, $4)
                    RETURNING ${COLUMNS}`;
@@ -41,7 +41,7 @@ export async function createPatient(patient) {
 }
 
 
-export async function updatePatient(id, patient){
+export const updatePatient = async (id, patient) => {
   const stmtSQL = `UPDATE patient SET name = $1, email = $2, contact = $3, birth_date = $4
                    WHERE patient_id = $5
                    RETURNING ${COLUMNS}`;
@@ -49,34 +49,3 @@ export async function updatePatient(id, patient){
   return result.rows[0];
 }
 
-// checkDoctorAvailability function to check if a doctor is available at a specific clinic on a specific date
-export async function checkDoctorAvailability(
-  doctorId,
-  clinicId,
-  date
-) {
-  const result = await db.query(
-    `SELECT *
-     FROM employees_has_clinic
-     WHERE employees_id = $1
-     AND clinic_id = $2
-     AND dates = $3`,
-    [doctorId, clinicId, date]
-  );
-
-  return result.rows.length > 0;
-}
-
-export async function createBooking(booking) {
-  const stmtSQL = `INSERT INTO booking (patient_id,
-      booking_date,
-      booking_time,
-      location,
-      doctor_name,
-      treatment_type)
-                   VALUES ($1, $2, $3, $4, $5, $6)
-                   RETURNING ${COLUMNS}`;
-  const result = await db.query(stmtSQL, [booking.patientid,
-    booking.booking_date, booking.booking_time, booking.location, booking.doctor_name, booking.treatment_type,]);
-  return result.rows[0];
-}

@@ -2,7 +2,7 @@ import db from '../db/db.js';
 
 const COLUMNS = 'employees_id, name, email, contacts, profession, images, status';
 
-export async function getAllEmployees() {
+export const getAllEmployees = async () => {
     const stmtSQL = `
     SELECT * FROM employees emp
     LEFT OUTER JOIN employees_qualifications q ON emp.employees_id = q.employees_id
@@ -12,13 +12,13 @@ export async function getAllEmployees() {
     return result.rows;
 }
 
-export async function getEmployeeById(id) {
+export const getEmployeeById = async (id) => {
     const stmtSQL = `SELECT ${COLUMNS} FROM employees emp WHERE emp.employees_id = $1`;
     const result = await db.query(stmtSQL, [id]);
     return result.rows[0];
 }
 
-export async function updateEmployee(id, employee) {
+export const updateEmployee = async (id, employee) => {
     const stmtSQL = `UPDATE employees SET name = $1, email = $2, contacts = $3, profession = $4, images = $5
                      WHERE employees_id = $6
                      RETURNING ${COLUMNS}`;
@@ -26,7 +26,7 @@ export async function updateEmployee(id, employee) {
     return result.rows[0];
 }
 
-export async function deleteEmployee(id) {
+export const deleteEmployee = async (id) => {
     const stmtSQL = `UPDATE employees SET status = $2 
                      WHERE employees_id = $1 and status <> 'inactive'
                      RETURNING ${COLUMNS}`;

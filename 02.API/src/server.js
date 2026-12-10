@@ -2,7 +2,7 @@ import './env.js';
 import express from "express";
 import patientRoutes from './routes/patientRoutes.js';
 import employeeRoutes from './routes/employeeRoutes.js';
-//import bookingRoutes from './routes/bookingRoutes.js';
+import bookingRoutes from './routes/bookingRoutes.js';
 
 // Exit if environment variables are missing
 if (!process.env.DATABASE_URL || !process.env.JWT_SECRET || !process.env.PORT){
@@ -18,7 +18,7 @@ app.use(express.json()); // Parse JSON bodies
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/patients', patientRoutes);
 app.use('/api/employees', employeeRoutes);
-//app.use('/api/bookings', bookingRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 // Unhandled routes
 app.use((req, res) => {
